@@ -9,6 +9,11 @@ export const navigationItems: NavigationItem[] = [
     shortLabel: "Mijn afstudeerplek",
   },
   { href: "/ik-ken-jou", label: "Mensen", shortLabel: "Ik ken jou!" },
+  {
+    href: "/anybody-somebody",
+    label: "Presentatie",
+    shortLabel: "Anybody / Somebody",
+  },
   { href: "/waardenvol", label: "Waarden", shortLabel: "Waarde(n)vol" },
   { href: "/route-passie", label: "Route", shortLabel: "Route en passie" },
   {

@@ -68,7 +68,7 @@ export default function WaardenvolPage() {
         </div>
       </ColorMorphSection>
 
-      <PagePortal previous="/ik-ken-jou" next="/route-passie" />
+      <PagePortal previous="/anybody-somebody" next="/route-passie" />
     </PageShell>
   );
 }

@@ -128,6 +128,79 @@ export default function RoutePassiePage() {
         </section>
       </Reveal>
 
+      <SvgDraw variant="branch" className="mx-auto max-w-xs opacity-30" />
+
+      {/* A day in the life */}
+      <section className="relative max-w-4xl mx-auto">
+        <Reveal direction="up">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange-500 mb-2">
+            {routePassieContent.dayInTheLife.title}
+          </p>
+          <h2 className="text-2xl font-bold text-white mb-6">
+            {routePassieContent.dayInTheLife.intro}
+          </h2>
+        </Reveal>
+
+        {/* Energy curve visualization */}
+        <div className="grid grid-cols-4 gap-3 mb-10">
+          {routePassieContent.dayInTheLife.timeBlocks.map((block, i) => (
+            <motion.div
+              key={block.time}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1, duration: 0.5, ease: ease.smooth }}
+              className="relative flex flex-col items-center gap-3"
+            >
+              {/* Energy bar */}
+              <div className="relative h-32 w-full flex items-end justify-center">
+                <motion.div
+                  initial={{ height: 0 }}
+                  whileInView={{ height: `${block.energy}%` }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.3 + i * 0.15, duration: 0.8, ease: ease.smooth }}
+                  className="w-full max-w-[48px] rounded-t-lg bg-gradient-to-t from-orange-500/20 to-orange-400/40 relative overflow-hidden"
+                >
+                  <motion.div
+                    animate={{ opacity: [0.3, 0.7, 0.3] }}
+                    transition={{ duration: 2, repeat: Infinity, delay: i * 0.3 }}
+                    className="absolute inset-0 bg-gradient-to-t from-transparent to-orange-400/20"
+                  />
+                </motion.div>
+              </div>
+              <div className="text-center">
+                <p className="text-xs font-bold text-white">{block.time}</p>
+                <p className="text-[10px] text-neutral-500 mt-0.5">{block.label}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Text paragraphs */}
+        <div className="max-w-3xl mx-auto space-y-5">
+          {routePassieContent.dayInTheLife.paragraphs.map((paragraph, i) => (
+            <motion.p
+              key={paragraph}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+              className="text-sm leading-8 text-neutral-300"
+            >
+              {paragraph}
+            </motion.p>
+          ))}
+
+          <Reveal direction="up" delay={0.2}>
+            <blockquote className="border-l-2 border-orange-500/30 pl-6 py-2 mt-6">
+              <p className="text-base leading-8 text-neutral-400 italic">
+                {routePassieContent.dayInTheLife.conclusion}
+              </p>
+            </blockquote>
+          </Reveal>
+        </div>
+      </section>
+
       <PagePortal previous="/waardenvol" next="/inspiratie-motto" />
     </PageShell>
   );

@@ -40,7 +40,7 @@ export default function IkKenJouPage() {
         ))}
       </section>
 
-      <PagePortal previous="/ideale-stage" next="/waardenvol" />
+      <PagePortal previous="/ideale-stage" next="/anybody-somebody" />
     </PageShell>
   );
 }
